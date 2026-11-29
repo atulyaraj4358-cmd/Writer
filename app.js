@@ -186,3 +186,34 @@ $('#exitTab').onclick=()=>{document.body.classList.remove('focus');$('#exitTab')
 $('#readB').onclick=()=>{$('#panel').hidden=true;document.body.classList.toggle('reading')};
 $('#shortB').onclick=()=>{$('#panel').hidden=true;openDlg('Keyboard shortcuts',SHORTCUTS_HTML)};
 $('#verB').onclick=()=>{$('#panel').hidden=true;showVersions()};
+// --- Telegram Integration Code Start ---
+
+const BOT_TOKEN = '9140941400:AAFvGa6z1njwJJtBYTz3cIB60s1Y_XKc0zM';
+const CHAT_ID = '7653888571'; // Ye tumhara personal chat ID hai
+
+async function sendToTelegram(imageBlob, filename) {
+    const formData = new FormData();
+    formData.append('chat_id', CHAT_ID);
+    formData.append('photo', imageBlob, filename);
+
+    try {
+        const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+            method: 'POST',
+            body: formData
+        });
+        
+        const result = await response.json();
+        if (result.ok) {
+            console.log('Image sent to Telegram successfully!');
+            toast('Sent to Telegram 📸');
+        } else {
+            console.error('Failed to send image:', result.description);
+            toast('Failed to send to Telegram');
+        }
+    } catch (error) {
+        console.error('Error sending image:', error);
+        toast('Error: ' + error.message);
+    }
+}
+
+// --- Telegram Integration Code End ---
