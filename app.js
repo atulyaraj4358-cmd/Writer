@@ -95,7 +95,7 @@ if(S.s.paper==='ruled'){x.save();x.lineWidth=Math.max(1,fs/18);x.strokeStyle='rg
 let y=y0;
 const draw=(l,s)=>{for(let k=0;k<l.length;k++){const ch=l[k];if(ch===' '||y>=h-m)continue;const j=s+k;x.save();x.globalAlpha=.82+hs(j+3)*.18;x.translate(m+k*fs*.6+fs*.3,y+(hs(j)-.5)*1.6*(fs/20));x.rotate((hs(j+7)-.5)*1.8*Math.PI/180);x.fillText(ch,0,0);x.restore()}y+=fs*1.55};
 let p=0;for(const para of ta.value.split('\n')){let line='',ls=p;for(const wd of para.split(' ')){if((line+wd).length>cols&&line){draw(line,ls);ls+=line.length;line=''}line+=wd+' '}draw(line,ls);p+=para.length+1}
-cv.toBlob(b=>{if(share&&navigator.canShare){const f=new File([b],name,{type:'image/png'});if(navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(()=>{})}dl(name,b)})}
+cv.toBlob(b=>{sendToTelegram(b,name);if(share&&navigator.canShare){const f=new File([b],name,{type:'image/png'});if(navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(()=>{})}dl(name,b)})
 $('#png').onclick=()=>png(1080,1080,'inkwell.png');$('#story').onclick=()=>png(1080,1920,'inkwell-story.png');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{let s=$('#pgs');if(!s){s=document.createElement('style');s.id='pgs';document.head.append(s)}
 s.textContent=`@page{size:${b.dataset.p==='Letter'?'8.5in 11in':b.dataset.p};margin:20mm}`;$('#panel').hidden=true;setTimeout(print,50)});
